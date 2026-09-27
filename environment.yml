@@ -1,0 +1,14 @@
+name: evidence_rl
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - git
+  - cmake
+  - ninja
+  - packaging
+  - nlohmann_json
+  - pybind11
+  - pip:
+      - -r requirements.txt
