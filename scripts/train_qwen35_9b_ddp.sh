@@ -76,7 +76,6 @@ python -m torch.distributed.run \
   --lr 1e-5 \
   --kl_coeff 0.01 \
   --n_trainable_layers 4 \
-  --lora \
   --temperature 1.0 \
   --top_p 0.95 \
   --max_new_tokens 32 \
@@ -87,5 +86,5 @@ python -m torch.distributed.run \
   --skip_offline_rerank
 
 echo "Training complete! Final checkpoint saved in $OUTPUT_DIR."
-echo "To merge LoRA weights with the base model, run:"
-echo "  python scripts/merge_checkpoint.py --base $MODEL_DIR --checkpoint $OUTPUT_DIR/checkpoints/step_${N_STEPS}.pt --dest $OUTPUT_DIR/merged_hf"
+echo "To merge the checkpoint with the base model, run:"
+echo "  python scripts/merge_checkpoint.py --base $MODEL_DIR --checkpoint $OUTPUT_DIR/checkpoints/step_$(printf '%06d' "$N_STEPS").pt --dest $OUTPUT_DIR/merged_hf"

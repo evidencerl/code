@@ -132,7 +132,7 @@ bash scripts/train_qwen35_9b_single.sh \
 ```
 
 ### 4. Merging Checkpoint
-After training completes, merge the trained LoRA adapter into a standalone Hugging Face directory:
+After training completes, merge the trained weights into a standalone Hugging Face directory:
 ```bash
 python scripts/merge_checkpoint.py \
   --base Qwen/Qwen3.5-9B \
@@ -156,19 +156,19 @@ evidence-rl/
 ├── src/                           # Core training engine
 │   ├── train_main_experiment.py   # Training loop & GRPO optimization
 │   ├── ced_core.py                # Counterfactual Evidence Disentanglement (CED) intervention operator
-│   ├── grpo_trainer.py            # Rollout sampling & LoRA model setup
+│   ├── grpo_trainer.py            # Rollout sampling & trainable layer setup
 │   ├── model_loader.py            # VLM architecture loading utilities
 │   ├── visual_token_map.py        # 2x2 spatial merge & visual token indexing
 │   ├── answer_format_utils.py     # Two-line format parsing
-│   ├── anti_hacking.py            # Length & format penalty verifiers
+│   ├── anti_hacking.py            # Offline reward-hacking analysis
 │   └── reward/                    # CED reward components
 │       ├── action_logprob_ate.py  # Counterfactual margin computation
-│       ├── preference_gate.py     # Routed gate function g(m)
-│       └── causal_margin.py       # Margin statistics & bounds
+│       ├── logodds_ate.py         # Log-odds counterfactual reward
+│       └── schema.py              # Reward field registry
 └── scripts/                       # Training & utility scripts
     ├── train_qwen35_9b_ddp.sh     # Multi-GPU training entry
     ├── train_qwen35_9b_single.sh  # Single-GPU training entry
-    ├── merge_checkpoint.py        # LoRA to HF checkpoint merge script
+    ├── merge_checkpoint.py        # Training checkpoint to HF merge script
     └── download_vg_images.py      # Visual Genome downloader
 ```
 

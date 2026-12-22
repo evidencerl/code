@@ -72,6 +72,10 @@ def _resolve_model_class(model_dir: str):
 
 
 def load(model_dir: str, device="cuda:0", dtype="bfloat16"):
+    if not os.path.isdir(model_dir):
+        from huggingface_hub import snapshot_download
+
+        model_dir = snapshot_download(model_dir)
     assert os.path.isfile(f"{model_dir}/config.json"), f"model not found: {model_dir}"
 
     torch_dtype = {
